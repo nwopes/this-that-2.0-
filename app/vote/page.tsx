@@ -9,11 +9,13 @@ interface ImagePair {
     id: string;
     image_url: string;
     rating: number;
+    poll_id: string;
   };
   imageB: {
     id: string;
     image_url: string;
     rating: number;
+    poll_id: string;
   };
 }
 
@@ -29,7 +31,7 @@ export default function VotePage() {
   const fetchPair = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/pair/get?pollSlug=${slug}`);
+      const res = await fetch(`/api/pair?pollSlug=${slug}`);
       
       if (!res.ok) {
         const error = await res.json();

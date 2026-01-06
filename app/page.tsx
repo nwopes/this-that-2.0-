@@ -11,7 +11,7 @@ export default function HomePage() {
   const handleCreatePoll = async () => {
     setCreating(true);
     try {
-      const res = await fetch('/api/poll/create', {
+      const res = await fetch('/api/poll', {
         method: 'POST'
       });
 
@@ -20,7 +20,7 @@ export default function HomePage() {
       }
 
       const data = await res.json();
-      router.push(`/create?pollId=${data.pollId}&slug=${data.slug}&token=${data.uploadToken}`);
+      router.push(`/upload/${data.slug}?token=${data.uploadToken}`);
     } catch (error) {
       console.error('Error creating poll:', error);
       alert('Failed to create poll. Please try again.');

@@ -1,4 +1,4 @@
-import { Image } from "@/types/image";
+import { Image } from "@/types/index";
 
 /**
  * Logic: Pick a random image A, then try to find image B with a similar rating.
